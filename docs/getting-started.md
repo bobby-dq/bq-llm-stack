@@ -24,9 +24,9 @@ version it targets in `.schema-version`.
 ## Setup
 
 1. Clone the engine and your data repos side by side.
-2. In each data repo: `cp .tracker.env.example .tracker.env` and fill it in
-   (see `system/provider-contract.md` for what each variable means). `.tracker.env` is
-   gitignored — never commit it.
+2. For each data repo: `cp bq-llm-stack/.tracker.env.example <tracks-repo>/.tracker.env` and
+   fill it in (see `system/provider-contract.md` for what each variable means). The canonical
+   example lives only in `bq-llm-stack`; `.tracker.env` is gitignored — never commit it.
 3. Verify the data parses: `python3 bq-llm-stack/scripts/regen-registry.py <tracks-repo>`
    should print a summary and exit 0. Errors mean the data violates `system/SCHEMA.md` —
    see [runbooks/registry-errors.md](runbooks/registry-errors.md).

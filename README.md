@@ -9,7 +9,7 @@ Inspired by [gstack](https://github.com/garrytan/gstack). Portable and shareable
 | Dir | Contents |
 |---|---|
 | `system/` | `SCHEMA.md` (canonical model), `templates/` (epic + story), `provider-contract.md` |
-| `scripts/` | all Python 3, stdlib only — see [scripts/README.md](scripts/README.md): `regen-registry.py` (validate + generate `_registry.md`), `new-tracks.py` (scaffold a new context repo), tracker sync — `sync-github.py` (Phase 2), `sync-jira.py` (later) |
+| `scripts/` | all Python 3, stdlib only — see [scripts/README.md](scripts/README.md): `regen-registry.py` (validate + generate `_registry.md`), `new-tracks.py` (scaffold a new context repo), `sync-github.py` (issues + Projects v2 sync), `sync-jira.py` (later) |
 | `docs/` | [getting-started.md](docs/getting-started.md) + [runbooks/](docs/runbooks/) (new context, story lifecycle, sync, registry errors) |
 | `install/` | `migrate-skills.py` (one-time import of existing skills) + `install.py`/upgrade (repo → `~/.claude`) — Phase 2 |
 | `skills/` | the versioned `bq-*` skills — Phase 2 |
@@ -41,5 +41,5 @@ Skills are context-aware: `ravn → ravn-tracks`, `personal → bq-tracks` (reso
 
 Phase 1 complete: schema v1.0.0, templates, provider contract, registry generator, context
 scaffolder, docs/runbooks — and both data repos migrated (ravn: 39 epics / 213 stories;
-personal: 6 projects / 85 stories). Phase 2 next: boards, `sync-github.py`, skills migration +
-installer.
+personal: 6 projects / 85 stories). Phase 2 in progress: boards created, `sync-github.py`
+built; next: retro backfill, skills migration + installer.

@@ -16,7 +16,9 @@ LABEL_PREFIX_THEME=theme:
 LABEL_PREFIX_CATEGORY=category:
 ```
 
-`.tracker.env` is gitignored; `.tracker.env.example` is committed.
+`.tracker.env` is gitignored in every tracks repo. The **canonical `.tracker.env.example`
+lives only at the root of `bq-llm-stack`** — copy it into a context repo as `.tracker.env`
+and fill it in.
 
 ## Operations a provider script MUST support
 
@@ -34,8 +36,10 @@ LABEL_PREFIX_CATEGORY=category:
 - **`--retro` mode.** Register *all* items in a context in one pass, including `status: done`
   items, which are created as **closed** issues. Still idempotent.
 - **Epic representation.** Providers without a native epic type (GitHub) represent an epic as a
-  tracking issue on the board carrying the `epic:<slug>` label + the Projects "Epic" single-select
-  field; member stories reference it. Providers with a native epic type (Jira) use it directly.
+  tracking issue on the board carrying the `epic:<slug>` label + the Projects "Epic" **text**
+  field set to the epic slug (text, not single-select — option lists cap out and rot as epics
+  are added); member stories reference it. Providers with a native epic type (Jira) use it
+  directly.
 - **Write-back is the last step per item**, so an interrupted run is safe to re-run.
 - **Read-only dry-run** (`--dry-run`) prints intended operations without mutating the tracker or
   local files.

@@ -45,9 +45,10 @@ fresh. Idempotent — safe to run any number of times.
 
 One-shot generator for a new `*-tracks` data repo (see `docs/runbooks/new-context.md` for the
 full add-a-context procedure around it). Creates the entire `system/SCHEMA.md` layout: `epics/`,
-`stories/`, `themes.md` stub, `worklog.md`, `.gitignore`, `.tracker.env.example`, README, and
-`.schema-version` pinned from the live version line in `system/SCHEMA.md` — then runs
-`regen-registry.py` to produce an empty `_registry.md`.
+`stories/`, `themes.md` stub, `worklog.md`, `.gitignore`, README, and `.schema-version` pinned
+from the live version line in `system/SCHEMA.md` — then runs `regen-registry.py` to produce an
+empty `_registry.md`. Tracker config is not scaffolded: copy the canonical
+`bq-llm-stack/.tracker.env.example` into the new repo as `.tracker.env` and fill it in.
 
 ```sh
 python3 scripts/new-tracks.py <path-to-new-repo> [--label <word>] [--tracker github]
@@ -66,13 +67,31 @@ python3 scripts/new-tracks.py ../foo-tracks --label project
 
 ---
 
-## `sync-github.py` — sync a context to its GitHub Project *(Phase 2 — not built yet)*
+## `sync-github.py` — sync a context to its GitHub Project
 
-Will implement `system/provider-contract.md` (the authoritative spec): create-or-update one
-tracking issue per epic and one issue per story (Tasks → checklist), apply labels, link
-`depends_on`, write tracker ids back into frontmatter. Idempotent; `--dry-run` previews;
-`--retro` backfills everything including `done` items as closed issues. Config comes from the
-context repo's `.tracker.env`. Usage documented ahead of time in `docs/runbooks/sync.md`.
+Implements `system/provider-contract.md` (the authoritative spec) for `TRACKER=github`. All
+GitHub access goes through the `gh` CLI (your local auth, or `GH_TOKEN` from `.tracker.env` if
+set). Validates the repo first (same checks as `regen-registry.py`) and refuses to sync bad
+data.
+
+```sh
+python3 scripts/sync-github.py <tracks-repo> [--retro] [--dry-run] [--only SLUG ...]
+```
+
+- **Epics** → tracking issues titled `[Epic] <title>`, labeled `epic:<slug>`, body = the epic
+  doc + a generated "Tracked stories" checklist.
+- **Stories** → one issue each; body = the story file (Acceptance/Tasks checklists render
+  natively) headed by epic + `Depends on: #N` references; labels `epic:`/`category:`/`theme:`
+  (+ `blocked`).
+- **Board:** every item lands on the context's Project with Status (idea/spec→Todo,
+  building→In Progress, done→Done), Priority, Category, Theme, Epic (slug text), Kind.
+- **Idempotent:** matches frontmatter `gh_issue` first, then the `<!-- bq-slug: … -->` body
+  marker, then creates. Write-back of the issue number is the last step per item.
+- `--retro` also creates `done` items (as closed issues); without it they're only updated if
+  already synced. `--dry-run` is read-only. `--only` scopes to given slugs (an epic slug pulls
+  in its members). Ends by regenerating `_registry.md`.
+
+Operational detail: `docs/runbooks/sync.md`.
 
 ## `sync-jira.py` — Jira provider *(later)*
 

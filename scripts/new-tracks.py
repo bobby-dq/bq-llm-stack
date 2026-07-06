@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Scaffold a new *-tracks context repo.
 
-Usage: new-tracks.py <path-to-new-repo> [--label <word>] [--tracker github]
+Usage: new-tracks.py <path-to-new-repo> [--label <word>]
 
 Creates the full skeleton defined in system/SCHEMA.md ("Context repo layout"):
-epics/, stories/, themes.md, worklog.md, .tracker.env.example, .gitignore,
-.schema-version (pinned from system/SCHEMA.md), README.md — then generates an
-empty _registry.md via regen-registry.py. Refuses to touch a directory that
-already contains any of those files. stdlib only.
+epics/, stories/, themes.md, worklog.md, .gitignore, .schema-version (pinned
+from system/SCHEMA.md), README.md — then generates an empty _registry.md via
+regen-registry.py. Refuses to touch a directory that already contains any of
+those files. stdlib only.
+
+Tracker config is NOT scaffolded: the canonical .tracker.env.example lives at
+the root of bq-llm-stack — copy it into the new repo as .tracker.env and fill in.
 
 --label relabels the epic unit for humans in this context (e.g. --label project
 for personal contexts). Presentation only — mechanics are identical everywhere.
@@ -33,17 +36,6 @@ GITIGNORE = """\
 *.swp
 """
 
-TRACKER_ENV_EXAMPLE = """\
-# Copy to .tracker.env (gitignored) and fill in. See bq-llm-stack/system/provider-contract.md
-TRACKER={tracker}
-GH_TOKEN=
-GH_REPO=owner/repo               # where issues are created for the {context} context
-GH_PROJECT_ID=                   # this context's GitHub Project (Projects v2 id)
-LABEL_PREFIX_EPIC=epic:
-LABEL_PREFIX_THEME=theme:
-LABEL_PREFIX_CATEGORY=category:
-"""
-
 THEMES_STUB = """\
 # Themes — {context} context
 
@@ -66,7 +58,8 @@ README_TMPL = """\
 [bq-llm-stack](https://github.com/bobby-dq/bq-llm-stack) workflow. Private.
 {label_note}
 - Model + schema: see `bq-llm-stack/system/SCHEMA.md` (version pinned in `.schema-version`).
-- Tracker: configure `.tracker.env` (copy from `.tracker.env.example`).
+- Tracker: `cp bq-llm-stack/.tracker.env.example .tracker.env` and fill in (gitignored;
+  the canonical example lives only in bq-llm-stack).
 - `_registry.md` is auto-generated — don't hand-edit.
 
 ## Layout
@@ -95,7 +88,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("path", help="directory for the new tracks repo (e.g. ../foo-tracks)")
     ap.add_argument("--label", default="epic", help="human label for the epic unit (default: epic)")
-    ap.add_argument("--tracker", default="github", help="tracker provider (default: github)")
     args = ap.parse_args()
 
     repo = Path(args.path).resolve()
@@ -105,7 +97,6 @@ def main():
     files = {
         ".gitignore": GITIGNORE,
         ".schema-version": schema_version() + "\n",
-        ".tracker.env.example": TRACKER_ENV_EXAMPLE.format(tracker=args.tracker, context=context),
         "themes.md": THEMES_STUB.format(context=context, label=args.label),
         "worklog.md": WORKLOG_STUB.format(context=context),
         "README.md": README_TMPL.format(
@@ -138,7 +129,7 @@ def main():
     print("next steps:")
     print(f"  1. define the theme taxonomy in {name}/themes.md")
     print(f"  2. add a '{context}' row to ~/.claude/CLAUDE.md Known Contexts")
-    print(f"  3. cp .tracker.env.example .tracker.env and fill in tracker config")
+    print(f"  3. cp bq-llm-stack/.tracker.env.example {name}/.tracker.env and fill in tracker config")
     print(f"  4. git init + create a private remote, then commit and push")
 
 

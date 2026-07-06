@@ -1,8 +1,7 @@
 # Runbook — sync a context to its tracker
 
-> **Status:** `scripts/sync-github.py` is Phase 2 and not built yet. This runbook documents the
-> committed behavior it will implement — see `system/provider-contract.md`, which is the
-> authoritative spec. Update this file when the script lands.
+`scripts/sync-github.py` implements `system/provider-contract.md` (the authoritative spec) for
+`TRACKER=github`. It uses your local `gh` CLI auth unless `GH_TOKEN` is set in `.tracker.env`.
 
 ## What sync does
 
@@ -24,14 +23,19 @@ create. Re-running never duplicates.
 # preview — read-only, prints intended operations, mutates nothing:
 python3 scripts/sync-github.py <tracks-repo> --dry-run
 
-# normal sync:
+# normal sync (done items are updated if already synced, but never newly created):
 python3 scripts/sync-github.py <tracks-repo>
 
 # one-time/backfill — registers EVERYTHING incl. done items (as closed issues):
 python3 scripts/sync-github.py <tracks-repo> --retro
+
+# scope to one epic (pulls in its member stories) or specific slugs — smoke tests:
+python3 scripts/sync-github.py <tracks-repo> --only <epic-slug> [<slug> ...]
 ```
 
-Always `--dry-run` first after schema or taxonomy changes.
+Always `--dry-run` first after schema or taxonomy changes. Creates are throttled (~1/s) to stay
+clear of GitHub's content-creation rate limits — a full `--retro` backfill takes several
+minutes.
 
 ## Preconditions
 

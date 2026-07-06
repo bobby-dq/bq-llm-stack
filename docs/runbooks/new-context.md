@@ -26,7 +26,8 @@ own tracker board.
 4. **Create the remote and push** (private): `git init`, commit, `gh repo create <owner>/<name>-tracks --private --source . --push`.
 
 5. **Configure the tracker:** create the context's board (GitHub Project), then
-   `cp .tracker.env.example .tracker.env` and fill in `GH_REPO`, `GH_PROJECT_ID`, etc.
+   `cp bq-llm-stack/.tracker.env.example <name>-tracks/.tracker.env` and fill in `GH_REPO`,
+   `GH_PROJECT_ID`, etc. (the canonical example lives only in `bq-llm-stack`).
 
 6. **Verify:** `python3 bq-llm-stack/scripts/regen-registry.py ../<name>-tracks` exits 0.
 
