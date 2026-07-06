@@ -1,0 +1,8 @@
+# tracker secrets never belong in the engine repo
+.tracker.env
+*.env
+!*.env.example
+
+# os / editor cruft
+.DS_Store
+*.swp
