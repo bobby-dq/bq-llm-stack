@@ -1,6 +1,6 @@
 # Runbook — sync a context to its tracker
 
-> **Status:** `scripts/sync-github.*` is Phase 2 and not built yet. This runbook documents the
+> **Status:** `scripts/sync-github.py` is Phase 2 and not built yet. This runbook documents the
 > committed behavior it will implement — see `system/provider-contract.md`, which is the
 > authoritative spec. Update this file when the script lands.
 
@@ -22,13 +22,13 @@ create. Re-running never duplicates.
 
 ```sh
 # preview — read-only, prints intended operations, mutates nothing:
-scripts/sync-github.* <tracks-repo> --dry-run
+python3 scripts/sync-github.py <tracks-repo> --dry-run
 
 # normal sync:
-scripts/sync-github.* <tracks-repo>
+python3 scripts/sync-github.py <tracks-repo>
 
 # one-time/backfill — registers EVERYTHING incl. done items (as closed issues):
-scripts/sync-github.* <tracks-repo> --retro
+python3 scripts/sync-github.py <tracks-repo> --retro
 ```
 
 Always `--dry-run` first after schema or taxonomy changes.

@@ -1,6 +1,6 @@
 # Tracker Provider Contract
 
-Every tracker sync script (`scripts/sync-<provider>.*`) implements this contract so the tracking
+Every tracker sync script (`scripts/sync-<provider>.py` — Python 3, stdlib only) implements this contract so the tracking
 model stays provider-agnostic. GitHub is implemented now; Jira and others drop in later by
 satisfying the same contract. Skills never talk to a provider directly — they invoke a sync script.
 

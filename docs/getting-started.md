@@ -30,7 +30,7 @@ version it targets in `.schema-version`.
 3. Verify the data parses: `python3 bq-llm-stack/scripts/regen-registry.py <tracks-repo>`
    should print a summary and exit 0. Errors mean the data violates `system/SCHEMA.md` —
    see [runbooks/registry-errors.md](runbooks/registry-errors.md).
-4. Install the skills into `~/.claude` with `install/install.*` *(Phase 2 — not built yet)*.
+4. Install the skills into `~/.claude` with `install/install.py` *(Phase 2 — not built yet)*.
 
 ## The model in one breath
 
