@@ -11,8 +11,8 @@ Inspired by [gstack](https://github.com/garrytan/gstack). Portable and shareable
 | `system/` | `SCHEMA.md` (canonical model), `templates/` (epic + story), `provider-contract.md` |
 | `scripts/` | all Python 3, stdlib only — see [scripts/README.md](scripts/README.md): `regen-registry.py` (validate + generate `_registry.md`), `new-tracks.py` (scaffold a new context repo), `sync-github.py` (issues + Projects v2 sync), `sync-jira.py` (later) |
 | `docs/` | [getting-started.md](docs/getting-started.md) + [runbooks/](docs/runbooks/) (new context, story lifecycle, sync, registry errors) |
-| `install/` | `migrate-skills.py` (one-time import of existing skills) + `install.py`/upgrade (repo → `~/.claude`) — Phase 2 |
-| `skills/` | the versioned `bq-*` skills — Phase 2 |
+| `install/` | `migrate-skills.py` (one-time legacy import → `skills/_legacy/`) + `install.py` (symlink repo → `~/.claude`, `--dry-run`) |
+| `skills/` | the versioned `bq-*` tooling — see [skills/README.md](skills/README.md) (12 commands + `bq-day-plan` skill; `_legacy/` holds the pre-overhaul originals) |
 
 ## Model in one breath
 
@@ -39,7 +39,8 @@ Skills are context-aware: `ravn → ravn-tracks`, `personal → bq-tracks` (reso
 
 ## Status
 
-Phase 1 complete: schema v1.0.0, templates, provider contract, registry generator, context
-scaffolder, docs/runbooks — and both data repos migrated (ravn: 39 epics / 213 stories;
-personal: 6 projects / 85 stories). Phase 2 in progress: boards created, `sync-github.py`
-built; next: retro backfill, skills migration + installer.
+Phases 1–2 complete: schema v1.0.0, templates, provider contract, registry generator, context
+scaffolder, docs/runbooks; both data repos migrated (ravn: 39 epics / 213 stories; personal:
+6 projects / 85 stories) and retro-synced to their boards (mmci-safety#7, bobby-dq#4); skills
+rewritten to the new model with `install.py` deployment. Phase 3 (optional): review personas,
+`bq-learn`, `bq-retro`.

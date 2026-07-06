@@ -149,6 +149,8 @@ Body sections (in order):
 ├── themes.md                  # the context's theme taxonomy (slug + one-line description each)
 ├── _registry.md               # AUTO-GENERATED — do not hand-edit
 ├── worklog.md                 # human-effort log (≥1h entries)
+├── learnings.md               # accumulated corrections — skills read before working, append
+│                              #   (user-approved) when corrected; see system/PRINCIPLES.md
 ├── .tracker.env               # gitignored — real tracker config (canonical example:
 │                              #   bq-llm-stack/.tracker.env.example — copy + fill in)
 └── .schema-version            # pins the bq-llm-stack SCHEMA version this data targets

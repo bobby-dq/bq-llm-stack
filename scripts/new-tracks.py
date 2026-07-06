@@ -51,6 +51,16 @@ WORKLOG_STUB = """\
 Human-effort log. One dated bullet per session of ≥1h.
 """
 
+LEARNINGS_STUB = """\
+# Learnings — {context} context
+
+Accumulated corrections + insights. Skills read this before substantive work and append entries
+(user-approved wording) when corrected. Append-only, dated, newest last. Keep entries short —
+one lesson each. See `bq-llm-stack/system/PRINCIPLES.md` § The feedback loop.
+
+Format: `- YYYY-MM-DD — <lesson>. **Why:** <what went wrong>. **Apply:** <what to do instead>.`
+"""
+
 README_TMPL = """\
 # {name}
 
@@ -99,6 +109,7 @@ def main():
         ".schema-version": schema_version() + "\n",
         "themes.md": THEMES_STUB.format(context=context, label=args.label),
         "worklog.md": WORKLOG_STUB.format(context=context),
+        "learnings.md": LEARNINGS_STUB.format(context=context),
         "README.md": README_TMPL.format(
             name=name,
             Context=context.capitalize(),

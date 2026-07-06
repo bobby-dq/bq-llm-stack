@@ -48,6 +48,9 @@ context replaces folder-shuffling. Full rules: `system/SCHEMA.md`.
 3. Edit status/fields in frontmatter — no files move, ever.
 4. Regenerate the registry after any frontmatter change.
 5. Sync to the board (see [runbooks/sync.md](runbooks/sync.md)).
+6. After a story lands (or a session ends): `/bq-retro` — captures learnings into the context's
+   `learnings.md` and proposes fixes to the skills themselves (`system/PRINCIPLES.md` § The
+   feedback loop).
 
 ## Adding a whole new context
 
