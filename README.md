@@ -9,9 +9,10 @@ Inspired by [gstack](https://github.com/garrytan/gstack). Portable and shareable
 | Dir | Contents |
 |---|---|
 | `system/` | `SCHEMA.md` (canonical model), `templates/` (epic + story), `provider-contract.md` |
-| `scripts/` | tracker sync scripts — `sync-github.*` (now), `sync-jira.*` (later) |
-| `install/` | `migrate-skills.*` (one-time import of existing skills) + `install`/upgrade (repo → `~/.claude`) |
-| `skills/` | the versioned `bq-*` skills |
+| `scripts/` | `regen-registry.py` (validate + generate `_registry.md`), `new-tracks.py` (scaffold a new context repo), tracker sync — `sync-github.*` (Phase 2), `sync-jira.*` (later) |
+| `docs/` | [getting-started.md](docs/getting-started.md) + [runbooks/](docs/runbooks/) (new context, story lifecycle, sync, registry errors) |
+| `install/` | `migrate-skills.*` (one-time import of existing skills) + `install`/upgrade (repo → `~/.claude`) — Phase 2 |
+| `skills/` | the versioned `bq-*` skills — Phase 2 |
 
 ## Model in one breath
 
@@ -20,12 +21,25 @@ Work is **stories** (atomic, one file, become tracker issues) optionally grouped
 is `idea → spec → building → done` + a `blocked` flag. Stories link via `depends_on`. One
 auto-generated `_registry.md` per context replaces folder-shuffling. See `system/SCHEMA.md`.
 
+## Quick start
+
+New here? Read [docs/getting-started.md](docs/getting-started.md). The two commands you'll run
+constantly:
+
+```sh
+python3 scripts/regen-registry.py <tracks-repo>    # validate data + regenerate _registry.md
+python3 scripts/new-tracks.py <path> [--label project]   # scaffold a new context repo
+```
+
 ## Contexts
 
 Skills are context-aware: `ravn → ravn-tracks`, `personal → bq-tracks` (resolved from
-`~/.claude/CLAUDE.md`). Each `*-tracks` repo configures its own tracker via `.tracker.env`.
+`~/.claude/CLAUDE.md`). Each `*-tracks` repo configures its own tracker via `.tracker.env`
+(gitignored; sample committed).
 
 ## Status
 
-Bootstrapping. Build order: scaffold → tracking + migration → sync + skills → (optional) gstack
-layer. See the plan in the owner's `~/.claude/plans/`.
+Phase 1 complete: schema v1.0.0, templates, provider contract, registry generator, context
+scaffolder, docs/runbooks — and both data repos migrated (ravn: 39 epics / 213 stories;
+personal: 6 projects / 85 stories). Phase 2 next: boards, `sync-github.*`, skills migration +
+installer.
